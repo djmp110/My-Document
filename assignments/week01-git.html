@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Git and GitHub | MUTUYIMANA Pacifique</title>
+
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html">MUTUYIMANA Pacifique</a>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="week01-git.html" aria-current="page">Git &amp; GitHub</a>
+      <a href="week01-editor.html">Code Editor</a>
+      <a href="week02-website.html">Website</a>
+      <a href="../public-speaking.html">Public Speaking</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <p class="breadcrumb">
+      <a href="../index.html">Home</a> / Git and GitHub
+    </p>
+
+    <h1>Task 1: Git and GitHub</h1>
+
+    <p class="lede">
+      Learning version control, installing and configuring Git,
+      creating an SSH key, connecting GitHub to my Linux
+      computer, and managing my first repository.
+    </p>
+
+    <h2>1. Introduction to the Assignment</h2>
+
+    <p>
+      The purpose of this assignment was to understand how Git
+      and GitHub work together in software development. I learned
+      how to install and configure Git, authenticate my computer
+      with GitHub securely using SSH, create a repository, and
+      upload files to an online repository.
+    </p>
+
+    <p>
+      Git is a version control system that helps developers
+      track changes in their projects. GitHub is an online
+      platform where developers can store repositories,
+      collaborate, and share their work.
+    </p>
+
+    <p>
+      I use Linux Mint as my operating system, and my GitHub
+      username is <b>djmp110</b>. I used the Linux terminal
+      to perform the Git operations in this assignment.
+    </p>
+
+    <h2>2. What I Did</h2>
+
+    <h3>Step 1: Create a GitHub Account</h3>
+
+    <p>
+      First, I visited
+      <a href="https://github.com" target="_blank" rel="noopener">
+        GitHub
+      </a>
+      and created my account. GitHub allows developers to
+      store, manage, share, and collaborate on software projects.
+    </p>
+
+    <p>
+      My GitHub username is <b>djmp110</b>. I use this account
+      to manage my programming projects and document my
+      learning journey.
+    </p>
+
+    <p>
+      My GitHub profile:
+      <a href="https://github.com/djmp110" target="_blank" rel="noopener">
+        github.com/djmp110
+      </a>
+    </p>
+
+    <h3>Step 2: Install Git on Linux Mint</h3>
+
+    <p>
+      I use Linux Mint, which is based on Ubuntu. I opened
+      the terminal and updated the package information
+      before installing Git.
+    </p>
+
+    <pre><code>sudo apt update
+sudo apt install git</code></pre>
+
+    <p>
+      After installation, I checked whether Git was
+      successfully installed using:
+    </p>
+
+    <pre><code>git --version</code></pre>
+
+    <p>
+      The terminal displays the installed Git version.
+      The exact version depends on the installed package.
+    </p>
+
+    <figure>
+      <img src="../images/assignments/git-version.png"
+           alt="Linux terminal displaying the installed Git version">
+      <figcaption>
+        Figure 1: Checking the Git installation on Linux Mint.
+      </figcaption>
+    </figure>
+
+    <h3>Step 3: Configure Git</h3>
+
+    <p>
+      After installing Git, I configured my name and email.
+      This information identifies me as the author of
+      the commits I make.
+    </p>
+
+    <pre><code>git config --global user.name "djmp110"
+git config --global user.email "mutuyipaci@gmail.com"</code></pre>
+
+    <p>
+      I used the email address associated with my GitHub account.
+    </p>
+
+    <p>
+      To verify the configuration, I used:
+    </p>
+
+    <pre><code>git config --list</code></pre>
+
+    <figure>
+      <img src="../images/assignments/git-config1.jpg"
+           alt="Git configuration displayed in Linux terminal">
+      <figcaption>
+        Figure 2: Configuring my Git identity.
+      </figcaption>
+    </figure>
+
+    <h3>Step 4: Generate an SSH Key</h3>
+
+    <p>
+      Instead of typing a username and password every time I
+      connect to GitHub, I generated an SSH key. An SSH key is
+      a pair of cryptographic files: a <b>private key</b> that
+      stays on my computer, and a <b>public key</b> that I add
+      to GitHub. The two together prove my identity securely.
+    </p>
+
+    <p>
+      First, I checked whether an SSH key already existed on
+      my computer:
+    </p>
+
+    <pre><code>ls -la ~/.ssh</code></pre>
+
+    <p>
+      If files such as <code>id_ed25519</code> and
+      <code>id_ed25519.pub</code> already appear, a key
+      already exists and I can skip to Step 6. Otherwise,
+      I generated a new key:
+    </p>
+
+    <pre><code>ssh-keygen -t ed25519 -C "mutuyipaci@gmail.com"</code></pre>
+
+    <p>
+      The terminal asked where to save the key. I pressed
+      <b>Enter</b> to accept the default location
+      (<code>~/.ssh/id_ed25519</code>). When asked for a
+      passphrase, I pressed <b>Enter</b> twice to leave it
+      empty, so I do not have to type a password every time
+      I push. The terminal printed a fingerprint and a random
+      art pattern, which confirms the key was created.
+    </p>
+
+    <figure>
+      <img src="../images/assignments/git-ssh-keygen.png"
+           alt="Linux terminal showing ssh-keygen creating an ed25519 key">
+      <figcaption>
+        Figure 3: Generating an SSH key on Linux Mint.
+      </figcaption>
+    </figure>
+
+    <h3>Step 5: Start the SSH Agent and Add the Key</h3>
+
+    <p>
+      The SSH agent is a small program that holds my private
+      key in memory so I do not have to load it manually
+      every session. I started it and added my key:
+    </p>
+
+    <pre><code>eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519</code></pre>
+
+    <p>
+      The first command prints a line such as
+      <code>Agent pid 1234</code>, which means the agent
+      is running. The second prints
+      <code>Identity added</code>, which means the key is
+      loaded.
+    </p>
+
+    <h3>Step 6: Copy the Public Key</h3>
+
+    <p>
+      The <b>public</b> key is the one I add to GitHub. I
+      printed it with:
+    </p>
+
+    <pre><code>cat ~/.ssh/id_ed25519.pub</code></pre>
+
+    <p>
+      The output is one long line starting with
+      <code>ssh-ed25519</code> and ending with my email.
+      I selected it and copied it. On Linux Mint I could
+      also copy it directly to the clipboard with:
+    </p>
+
+    <pre><code>xclip -sel clip &lt; ~/.ssh/id_ed25519.pub</code></pre>
+
+    <p>
+      If <code>xclip</code> is not installed, I installed it
+      with <code>sudo apt install xclip</code>.
+    </p>
+
+    <div class="box warn">
+      <b>Important</b>
+      <p>
+        I only ever share the file ending in <code>.pub</code>.
+        The private key (<code>id_ed25519</code>, without
+        <code>.pub</code>) must never leave my computer and
+        must never be uploaded to GitHub or shown in a
+        screenshot.
+      </p>
+    </div>
+
+    <h3>Step 7: Add the Key to GitHub</h3>
+
+    <p>
+      I logged in to GitHub, opened my avatar menu, and went
+      to <b>Settings &rarr; SSH and GPG keys &rarr; New SSH key</b>.
+      I gave the key a title (<code>Linux Mint laptop</code>),
+      pasted the public key I copied in Step 6, and clicked
+      <b>Add SSH key</b>.
+    </p>
+
+    <figure>
+      <img src="../images/assignments/github-ssh-settings.png"
+           alt="GitHub SSH and GPG keys settings page with the new key added">
+      <figcaption>
+        Figure 4: Adding the public SSH key to my GitHub account.
+      </figcaption>
+    </figure>
+
+    <h3>Step 8: Test the SSH Connection</h3>
+
+    <p>
+      Before continuing, I checked that GitHub recognises my
+      key:
+    </p>
+
+    <pre><code>ssh -T git@github.com</code></pre>
+
+    <p>
+      The first time, the terminal asked whether I trust the
+      host. I typed <b>yes</b> and pressed Enter. A successful
+      reply looks like this:
+    </p>
+
+    <pre><code>Hi djmp110! You've successfully authenticated, but GitHub does not provide shell access.</code></pre>
+
+    <p>
+      If I see that message, the SSH connection is working
+      and I can now push to GitHub without any password.
+    </p>
+
+    <figure>
+      <img src="../images/assignments/ssh-test.png"
+           alt="Linux terminal showing successful SSH authentication to GitHub">
+      <figcaption>
+        Figure 5: Testing the SSH connection to GitHub.
+      </figcaption>
+    </figure>
+
+    <h3>Step 9: Create a GitHub Repository</h3>
+
+    <p>
+      I created a public repository on GitHub named
+      <b>My-Document</b>. I did not tick "Add a README",
+      because I planned to create it myself and push it
+      with Git.
+    </p>
+
+    <figure>
+      <img src="../images/assignments/new-repository-generate.png"
+           alt="GitHub page for creating a new repository">
+      <figcaption>
+        Figure 6: Creating the My-Document repository on GitHub.
+      </figcaption>
+    </figure>
+
+    <p>
+      A repository is a storage location for project files
+      and their version history. It allows me to manage
+      my work and access it online.
+    </p>
+
+    <h3>Step 10: Clone the Repository Using SSH</h3>
+
+    <p>
+      I opened the Linux terminal and moved to the folder
+      where I wanted to keep my project:
+    </p>
+
+    <pre><code>cd ~/UNIPOD</code></pre>
+
+    <p>
+      On the repository page, I clicked the green
+      <b>Code</b> button, chose the <b>SSH</b> tab, and
+      copied the address. It looks like
+      <code>git@github.com:djmp110/My-Document.git</code>.
+      I then cloned it:
+    </p>
+
+    <pre><code>git clone git@github.com:djmp110/My-Document.git
+cd My-Document</code></pre>
+
+    <p>
+      Because SSH is now working, the clone happened without
+      asking for a username, password or token.
+    </p>
+
+    <h3>Step 11: Create a README File</h3>
+
+    <p>
+      To test the workflow, I created a README file. A README
+      gives a short description of the project.
+    </p>
+
+    <pre><code>echo "# My Document" &gt; README.md</code></pre>
+
+    <p>
+      I checked the status of my repository:
+    </p>
+
+    <pre><code>git status</code></pre>
+
+    <p>
+      This command shows the files that have been created,
+      modified, or are waiting to be committed.
+    </p>
+
+    <h3>Step 12: Add and Commit the File</h3>
+
+    <p>
+      Before uploading the file, I added it to the Git
+      staging area.
+    </p>
+
+    <pre><code>git add README.md</code></pre>
+
+    <p>
+      The staging area allows me to select the changes
+      that I want to include in the next commit.
+    </p>
+
+    <p>
+      I then created a commit describing the change:
+    </p>
+
+    <pre><code>git commit -m "Add initial README"</code></pre>
+
+    <p>
+      A commit is a saved record of changes in the
+      repository. It includes a message explaining
+      what was changed.
+    </p>
+
+    <h3>Step 13: Push Changes to GitHub</h3>
+
+    <p>
+      After creating the commit, I uploaded my local changes
+      to the remote repository. First, I checked the name of
+      the current branch:
+    </p>
+
+    <pre><code>git branch --show-current</code></pre>
+
+    <p>
+      If the branch is <code>main</code>, I pushed with:
+    </p>
+
+    <pre><code>git push -u origin main</code></pre>
+
+    <p>
+      If the branch is <code>master</code>, I used
+      <code>git push -u origin master</code> instead. The
+      <code>-u</code> option links my local branch to the
+      remote branch so that future pushes only need
+      <code>git push</code>.
+    </p>
+
+    <figure>
+      <img src="../images/assignments/git-push.png"
+           alt="Git push command in Linux terminal">
+      <figcaption>
+        Figure 7: Uploading my changes to GitHub over SSH.
+      </figcaption>
+    </figure>
+
+    <h3>Step 14: View the Commit History</h3>
+
+    <p>
+      Git records changes through commits. I used the
+      following command to view the commit history:
+    </p>
+
+    <pre><code>git log --oneline</code></pre>
+
+    <p>
+      This command displays a short summary of each commit,
+      including its unique identifier and commit message.
+      It helps me track the changes made to my project.
+    </p>
+
+    <figure>
+      <img src="../images/assignments/git-log-oneline.png"
+           alt="Git commit history in Linux terminal">
+      <figcaption>
+        Figure 8: Viewing the commit history.
+      </figcaption>
+    </figure>
+
+    <h2>3. Common Problems and Their Solutions</h2>
+
+    <h3>Problem 1: "Permission denied (publickey)"</h3>
+
+    <p>
+      This error means GitHub did not recognise my SSH key.
+      It usually happens when the key was never added to
+      GitHub, or when the SSH agent was not loaded.
+    </p>
+
+    <p><b>Possible solutions:</b></p>
+
+    <ul>
+      <li>Run <code>ssh -T git@github.com</code> to test the connection.</li>
+      <li>Check that the public key on GitHub matches the one on my machine with <code>cat ~/.ssh/id_ed25519.pub</code>.</li>
+      <li>Start the SSH agent and add the key again: <code>eval "$(ssh-agent -s)"</code> then <code>ssh-add ~/.ssh/id_ed25519</code>.</li>
+      <li>Make sure the clone address starts with <code>git@github.com:</code> and not <code>https://</code>.</li>
+    </ul>
+
+    <h3>Problem 2: "Fatal: Not a Git Repository"</h3>
+
+    <p>
+      This error occurs when I execute Git commands outside
+      a Git repository.
+    </p>
+
+    <p><b>Solution:</b></p>
+
+    <p>
+      I can use <code>pwd</code> to check my current directory
+      and <code>cd</code> to enter the correct repository folder.
+    </p>
+
+    <pre><code>pwd
+cd ~/UNIPOD/My-Document
+git status</code></pre>
+
+    <h3>Problem 3: "Connection closed by remote host"</h3>
+
+    <p>
+      Sometimes the SSH handshake fails the first time
+      because the GitHub host key is not yet trusted.
+    </p>
+
+    <p><b>Solution:</b></p>
+
+    <p>
+      I ran the test again and typed <b>yes</b> when asked
+      to trust the host. If it still fails, I checked that
+      port 22 is not blocked on my network. GitHub also
+      accepts SSH on port 443:
+    </p>
+
+    <pre><code>ssh -T -p 443 git@ssh.github.com</code></pre>
+
+    <h3>Problem 4: Push Rejected</h3>
+
+    <p>
+      A push can be rejected when the remote repository
+      contains changes that are not available in my
+      local repository.
+    </p>
+
+    <p><b>Possible solution:</b></p>
+
+    <p>
+      I first download and integrate the remote changes,
+      then push again:
+    </p>
+
+    <pre><code>git pull --rebase origin main
+git push origin main</code></pre>
+
+    <p>
+      If conflicts occur, I must resolve them before
+      continuing the rebase.
+    </p>
+
+    <h2>4. What I Learned</h2>
+
+    <p>
+      Through this assignment, I learned that Git and GitHub
+      are important tools in software development. Git helps
+      developers track changes in their projects, while
+      GitHub provides an online platform for storing and
+      collaborating on those projects.
+    </p>
+
+    <p>
+      I also learned how to install and configure Git,
+      generate an SSH key, add it to GitHub, create
+      repositories, clone projects, and upload files using
+      Git commands.
+    </p>
+
+    <p>
+      The part I found most useful was the SSH setup. At
+      first it felt complicated compared with a token, but
+      once the key was added, every push and pull worked
+      without ever asking for a password. That is a big
+      improvement for daily work.
+    </p>
+
+    <p>
+      One of the most important things I learned is the
+      basic Git workflow:
+    </p>
+
+    <pre><code>git status
+git add .
+git commit -m "Describe my changes"
+git push</code></pre>
+
+    <p>
+      These commands help me manage my projects and maintain
+      a history of my development work. I can use these
+      skills when working on individual projects and
+      collaborating with other developers.
+    </p>
+
+    <h2>5. Commands Reference</h2>
+
+    <p>
+      The following are the main commands used in this assignment.
+    </p>
+
+    <pre><code># Install Git
+sudo apt update
+sudo apt install git
+
+# Check Git version
+git --version
+
+# Configure Git
+git config --global user.name "djmp110"
+git config --global user.email "mutuyipaci@gmail.com"
+
+# Check configuration
+git config --list
+
+# Generate an SSH key
+ssh-keygen -t ed25519 -C "mutuyipaci@gmail.com"
+
+# Start the SSH agent and load the key
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+
+# Show the public key (add this to GitHub)
+cat ~/.ssh/id_ed25519.pub
+
+# Copy the public key to clipboard (Linux)
+xclip -sel clip &lt; ~/.ssh/id_ed25519.pub
+
+# Test the SSH connection to GitHub
+ssh -T git@github.com
+
+# Move to the working folder
+cd ~/UNIPOD
+
+# Clone the repository using SSH
+git clone git@github.com:djmp110/My-Document.git
+
+# Enter the repository
+cd My-Document
+
+# Check repository status
+git status
+
+# Create README file
+echo "# My Document" &gt; README.md
+
+# Add file to staging area
+git add README.md
+
+# Commit changes
+git commit -m "Add initial README"
+
+# Check current branch
+git branch --show-current
+
+# Push changes (if branch is main)
+git push -u origin main
+
+# View commit history
+git log --oneline</code></pre>
+
+    <h2>6. References</h2>
+
+    <ul>
+      <li>
+        <a href="https://git-scm.com/book/en/v2"
+           target="_blank" rel="noopener">
+          Pro Git Book
+        </a>
+        – Learning Git and version control.
+      </li>
+
+      <li>
+        <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh"
+           target="_blank" rel="noopener">
+          GitHub: Connecting to GitHub with SSH
+        </a>
+        – Generating and adding SSH keys.
+      </li>
+
+      <li>
+        <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection"
+           target="_blank" rel="noopener">
+          GitHub: Testing your SSH connection
+        </a>
+        – Checking the SSH setup.
+      </li>
+
+      <li>
+        <a href="https://docs.github.com/en/repositories"
+           target="_blank" rel="noopener">
+          GitHub Repository Documentation
+        </a>
+        – Creating and managing repositories.
+      </li>
+
+      <li>
+        <a href="https://git-scm.com/docs"
+           target="_blank" rel="noopener">
+          Git Documentation
+        </a>
+        – Git commands and configuration.
+      </li>
+    </ul>
+
+    <nav class="pager">
+
+      <a href="../about.html">
+        <small>Previous</small>
+        <b>&laquo; About</b>
+      </a>
+
+      <a class="next" href="week01-editor.html">
+        <small>Next</small>
+        <b>Code Editor &raquo;</b>
+      </a>
+
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      &copy; 2026 MUTUYIMANA Pacifique.
+      Built by hand with HTML and CSS.
+    </p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building this website | MUTUYIMANA Pacifique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html">MUTUYIMANA Pacifique</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="week01-git.html">Git &amp; GitHub</a>
+      <a href="week01-editor.html">Code Editor</a>
+      <a href="week02-website.html" aria-current="page">Website</a>
+      <a href="../public-speaking.html">Public Speaking</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="breadcrumb"><a href="../index.html">Home</a> / Building this website</p>
+    <h1>Task 3: Building this website</h1>
+    <p class="lede">Building a personal portfolio using hand-written HTML and CSS and publishing it with GitHub Pages.</p>
+
+    <h2>1. The assignment</h2>
+    <p>The task is to build a personal website with six required pages and a working navigation menu. It also involves publishing the website using GitHub Pages, keeping images below 300 kB, documenting the website structure, explaining the development process, and identifying possible improvements.</p>
+
+    <h2>2. What I did</h2>
+
+    <h3>Step 1: Choose how to build it</h3>
+    <p>I chose <b>hand-written HTML and CSS</b> instead of using a website builder or a static-site generator. As a Computer Engineering student at the University of Rwanda, I want to understand how websites work from their basic structure to their visual presentation.</p>
+
+    <p>Writing the HTML and CSS myself helps me practise important web development concepts, including page structure, elements, attributes, links, images, navigation, and styling. It also gives me more control over the design and makes it easier to understand and maintain my website.</p>
+
+    <h3>Step 2: Plan the pages and folder structure</h3>
+    <p>I organised the website into separate HTML pages and folders. I used lowercase file names, hyphens instead of spaces, and one shared <code>style.css</code> file to maintain a consistent design across the website.</p>
+
+    <pre><code>djmp110.github.io/
+├── index.html
+├── about.html
+├── public-speaking.html
+├── style.css
+├── assignments/
+│   ├── week01-git.html
+│   ├── week01-editor.html
+│   └── week02-website.html
+└── images/
+    ├── mypass.png
+    ├── assignments/
+    └── public-speaking/</code></pre>
+
+    <p>This is the planned structure for my portfolio. The repository name should match the actual repository used for GitHub Pages.</p>
+
+    <h3>Step 3: Build the first page (home)</h3>
+    <p>I started with <code>index.html</code> because it is the homepage and the first page visitors see. I created the basic HTML structure using the document declaration, the <code>head</code> section, and the <code>body</code> section.</p>
+
+    <p>I added a header containing the website navigation, a main section introducing myself, a profile photo, and cards linking to other pages. My homepage introduces me as a Computer Engineering student interested in software development, computer networking, cybersecurity, and artificial intelligence.</p>
+
+    <pre><code>&lt;div class="profile"&gt;
+  &lt;img src="mypass.png" alt="Portrait of MUTUYIMANA Pacifique"&gt;
+  &lt;div&gt;
+    &lt;h1&gt;MUTUYIMANA Pacifique&lt;/h1&gt;
+    &lt;p class="lede"&gt;
+      Computer Engineering Student | Aspiring Software Developer
+    &lt;/p&gt;
+    &lt;p&gt;
+      I am a Computer Engineering student at the University of Rwanda
+      interested in technology, software development, networking,
+      cybersecurity, and artificial intelligence.
+    &lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+    <h3>Step 4: Add the menu and the other pages</h3>
+    <p>I used the same navigation menu on every page so visitors can move easily between the homepage, About page, assignments, and public-speaking page.</p>
+
+    <p>I used the <code>aria-current="page"</code> attribute to identify the page currently being viewed. This improves navigation accessibility and helps visitors understand where they are on the website.</p>
+
+    <p>I then created the other pages, including <code>about.html</code>, <code>week01-git.html</code>, <code>week01-editor.html</code>, and this website documentation page. Each page has its own content but follows the same general design.</p>
+
+    <h3>Step 5: Write the CSS</h3>
+    <p>I placed the website styles in one file named <code>style.css</code> at the root of the project. Every page links to this stylesheet. Pages inside the <code>assignments</code> folder use <code>../style.css</code> because they are one directory below the root.</p>
+
+    <p>I used CSS to control colours, spacing, fonts, page width, navigation, cards, and responsive layouts. I also used CSS variables to make the design easier to maintain.</p>
+
+    <pre><code>main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+p, li {
+  max-width: 72ch;
+}</code></pre>
+
+    <h3>Step 6: Resize images before committing</h3>
+    <p>Images can make a website slow to load if their file sizes are too large. Therefore, I need to check the size of each image before adding it to the GitHub repository.</p>
+
+    <p>On Linux Mint, I can use GIMP to resize an image. I open the image, select <b>Image → Scale Image</b>, maintain the aspect ratio, and choose an appropriate width. When exporting a photograph as JPEG, I can adjust the quality to reduce its file size.</p>
+
+    <p>I can check image sizes from the terminal using:</p>
+
+    <pre><code>du -ah images/</code></pre>
+
+    <p>To find image files larger than 300 kB, I can use:</p>
+
+    <pre><code>find images -type f -size +300k -print</code></pre>
+
+    <p>Any files listed by this command should be checked and compressed or resized where appropriate. I should verify that every image meets the assignment's 300 kB limit before submission.</p>
+
+    <h3>Step 7: Publish with GitHub Pages</h3>
+    <p>After checking the website files, I can use Git to save my changes and upload them to my GitHub repository. My GitHub username is <code>djmp110</code>.</p>
+
+    <p>These are the commands for checking and uploading my changes from the Linux Mint terminal:</p>
+
+    <pre><code>cd ~/path/to/your/website
+
+git status
+git add .
+git commit -m "Build personal portfolio website"
+git push origin main</code></pre>
+
+    <p>I must replace the example directory with the actual location of my website. I should also confirm that my current branch is <code>main</code> before pushing.</p>
+
+    <p>To enable GitHub Pages, I open my repository on GitHub and follow these steps:</p>
+
+    <ol>
+      <li>Open the repository on GitHub.</li>
+      <li>Go to <b>Settings</b>.</li>
+      <li>Select <b>Pages</b> from the sidebar.</li>
+      <li>Under <b>Build and deployment</b>, choose <b>Deploy from a branch</b>.</li>
+      <li>Select the <code>main</code> branch and the <code>/(root)</code> folder, if that is where my website files are stored.</li>
+      <li>Click <b>Save</b>.</li>
+      <li>Wait for GitHub Pages to publish the website.</li>
+    </ol>
+
+    <figure>
+      <img src="../images/assignments/website-github-pages.png" alt="GitHub repository Pages settings">
+      <figcaption>Figure 1: GitHub Pages deployment settings. Replace this placeholder with my own screenshot.</figcaption>
+    </figure>
+
+    <p>If my repository is named <code>djmp110.github.io</code>, the expected website address is <code>https://djmp110.github.io</code>. I should confirm the actual repository name and deployment URL in GitHub Pages settings.</p>
+
+    <p>After publishing, I should open the website in Firefox and test the navigation menu, images, layout, and links. I should also check the website in a private browsing window to confirm that public visitors can access it.</p>
+
+    <h2>3. Problems and how I solved them</h2>
+
+    <p>The following are common problems that can occur when developing and publishing a website. I should keep only the problems I actually experienced and describe the solutions I used.</p>
+
+    <h3>Problem: The live site showed a 404 error</h3>
+    <p>A 404 error can appear when GitHub Pages cannot find the requested page.</p>
+    <p><b>Possible solution:</b> Check that <code>index.html</code> is in the repository's publishing directory and that the correct branch and folder are selected in GitHub Pages settings. If the settings are correct, wait for deployment to finish and refresh the page.</p>
+
+    <h3>Problem: Images did not load on the live website</h3>
+    <p>An image may work locally but fail after publishing if its file path or name is incorrect.</p>
+    <p><b>Possible solution:</b> Check that the image filename and extension in the HTML match the actual file. Linux and GitHub Pages can distinguish between uppercase and lowercase letters. For example, <code>mypass.png</code> is different from <code>MyPass.png</code>.</p>
+
+    <h3>Problem: Assignment pages had no styles</h3>
+    <p>Pages inside a subfolder may fail to load the stylesheet if the relative path is incorrect.</p>
+    <p><b>Possible solution:</b> Since assignment pages are inside the <code>assignments</code> folder, I should use <code>../style.css</code> to access the stylesheet in the root directory.</p>
+
+    <h3>Problem: Images were too large</h3>
+    <p>Large images can increase the website loading time and may exceed the assignment's image-size requirement.</p>
+    <p><b>Possible solution:</b> Resize and compress images using GIMP, then check their sizes with the Linux terminal before committing them to GitHub.</p>
+
+    <h2>4. What I learned</h2>
+    <p>Building this website helped me understand how HTML and CSS work together to create a complete website. I learned how to organise files into folders, create links between pages, display images, build navigation menus, and apply a consistent design using a shared stylesheet.</p>
+
+    <p>I also improved my understanding of relative file paths and how Git and GitHub can be used to manage and publish web projects. I learned that small mistakes, such as incorrect filenames or stylesheet paths, can prevent parts of a website from working correctly.</p>
+
+    <p>As a Computer Engineering student, this project is an important step in developing my practical web development skills and building a foundation for more advanced software projects.</p>
+
+    <h2>5. Group feedback and what I changed</h2>
+    <div class="box">
+      <b>To be completed after the group review.</b>
+      <p>After the group review, I will update this section with the names of the two teammates who reviewed my website, the feedback they provided, and the improvements I made based on their suggestions.</p>
+
+      <p>I will also explain the feedback I gave to other group members and how their websites could be improved.</p>
+    </div>
+
+    <h2>6. What I would improve next</h2>
+    <ul>
+      <li>Add a search feature to make it easier for visitors to find information.</li>
+      <li>Add a table of contents to longer assignment pages.</li>
+      <li>Create a gallery to display my software development and networking projects.</li>
+      <li>Improve the responsive design for different screen sizes.</li>
+      <li>Add a favicon and improve the website's metadata.</li>
+      <li>Improve accessibility by checking image descriptions, navigation, and colour contrast.</li>
+      <li>Continue adding documentation about the projects I develop during my Computer Engineering studies.</li>
+    </ul>
+
+    <h2>7. Files and references</h2>
+    <ul>
+      <li><a href="https://docs.github.com/en/pages" target="_blank" rel="noopener">GitHub Pages documentation</a>.</li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">MDN HTML reference</a>.</li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">MDN CSS reference</a>.</li>
+      <li><a href="https://www.gimp.org/downloads/" target="_blank" rel="noopener">GIMP</a>, for image resizing and compression.</li>
+      <li><a href="https://code.visualstudio.com/docs" target="_blank" rel="noopener">Visual Studio Code documentation</a>.</li>
+      <li><a href="https://git-scm.com/doc" target="_blank" rel="noopener">Git documentation</a>.</li>
+      <li>Class tutorials: <i>HTML Basics</i> and <i>HTML + CSS</i>.</li>
+      <li>Class tutorial: <i>Resize Images using GIMP</i>.</li>
+    </ul>
+
+    <nav class="pager">
+      <a href="week01-editor.html">
+        <small>Previous</small>
+        <b>&laquo; Code editor</b>
+      </a>
+      <a class="next" href="../public-speaking.html">
+        <small>Next</small>
+        <b>Public speaking &raquo;</b>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 MUTUYIMANA Pacifique. Built by hand with HTML and CSS.</p>
+  </footer>
+</body>
+</html>

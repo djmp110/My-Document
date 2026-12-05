@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Code Editor | MUTUYIMANA Pacifique</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+
+    <a class="brand" href="../index.html">
+      MUTUYIMANA Pacifique
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="week01-git.html">Git &amp; GitHub</a>
+      <a href="week01-editor.html" aria-current="page">Code Editor</a>
+      <a href="week02-website.html">Website</a>
+      <a href="../public-speaking.html">Public Speaking</a>
+    </nav>
+
+  </header>
+
+  <main>
+
+    <p class="breadcrumb">
+      <a href="../index.html">Home</a> / Code Editor
+    </p>
+
+    <h1>Task 2: Code Editor</h1>
+
+    <p class="lede">
+      Setting up Visual Studio Code on Linux Mint,
+      installing useful extensions, using the integrated
+      terminal, previewing websites, and managing Git
+      commits through Source Control.
+    </p>
+
+    <h2>1. Introduction to the Assignment</h2>
+
+    <p>
+      The purpose of this assignment was to install and
+      configure a code editor that I could use for software
+      development. I chose Visual Studio Code because it
+      provides a simple development environment with
+      useful features such as syntax highlighting,
+      extensions, an integrated terminal, and Git support.
+    </p>
+
+    <p>
+      I use Linux Mint as my operating system on an
+      HP EliteBook 840 G1. During this assignment,
+      I learned how to open my GitHub repository in
+      Visual Studio Code, install extensions, preview
+      HTML pages, and commit changes using the
+      Source Control panel.
+    </p>
+
+    <h2>2. What I Did</h2>
+
+    <h3>Step 1: Install Visual Studio Code</h3>
+
+    <p>
+      First, I visited the official Visual Studio Code
+      website to download the Linux version.
+    </p>
+
+    <p>
+      Official website:
+      <a href="https://code.visualstudio.com/"
+         target="_blank" rel="noopener">
+        code.visualstudio.com
+      </a>
+    </p>
+
+    <p>
+      For Linux Mint, I can download the Debian
+      package (.deb), which is compatible with the
+      Ubuntu-based Linux Mint system.
+    </p>
+
+    <p>
+      After downloading the package, I opened the
+      terminal and navigated to the Downloads folder.
+    </p>
+
+    <pre><code>cd ~/Downloads
+sudo apt install ./code_*.deb</code></pre>
+
+    <p>
+      Alternatively, I can install it by opening
+      the downloaded package using the software
+      installer.
+    </p>
+
+    <p>
+      After installation, I launched Visual Studio
+      Code from the application menu or by running:
+    </p>
+
+    <pre><code>code</code></pre>
+
+    <figure>
+      <img src="../images/assignments/editor-install.png"
+           alt="Visual Studio Code running on Linux Mint">
+      <figcaption>
+        Figure 1: Visual Studio Code installed and opened on Linux Mint.
+      </figcaption>
+    </figure>
+
+    <h3>Step 2: Open My GitHub Repository</h3>
+
+    <p>
+      After opening Visual Studio Code, I needed to
+      open my existing GitHub repository so that I
+      could work on my portfolio website.
+    </p>
+
+    <p>
+      I selected:
+    </p>
+
+    <p>
+      <b>File → Open Folder</b>
+    </p>
+
+    <p>
+      Then I selected my repository folder:
+    </p>
+
+    <pre><code>~/Desktop/djmp110.github.io</code></pre>
+
+    <p>
+      My repository contains the HTML, CSS, images,
+      and other files used to build my portfolio.
+      Once the folder was opened, the Explorer panel
+      displayed the project structure.
+    </p>
+
+    <figure>
+      <img src="../images/assignments/editor-folder.png"
+           alt="VS Code Explorer showing the portfolio repository">
+      <figcaption>
+        Figure 2: Opening my GitHub portfolio repository in VS Code.
+      </figcaption>
+    </figure>
+
+    <h3>Step 3: Explore the VS Code Interface</h3>
+
+    <p>
+      I explored the main parts of the Visual Studio
+      Code interface to understand how they help
+      during software development.
+    </p>
+
+    <ul>
+      <li>
+        <b>Explorer:</b> Displays files and folders
+        in my project.
+      </li>
+
+      <li>
+        <b>Editor:</b> The area where I write and
+        modify source code.
+      </li>
+
+      <li>
+        <b>Extensions:</b> Allows me to install
+        additional development tools.
+      </li>
+
+      <li>
+        <b>Source Control:</b> Helps me manage
+        Git changes and commits.
+      </li>
+
+      <li>
+        <b>Terminal:</b> Allows me to execute Linux
+        and Git commands without leaving VS Code.
+      </li>
+    </ul>
+
+    <h3>Step 4: Use the Integrated Terminal</h3>
+
+    <p>
+      Visual Studio Code provides an integrated
+      terminal, which allows me to execute commands
+      directly inside the editor.
+    </p>
+
+    <p>
+      I opened it by selecting:
+    </p>
+
+    <p>
+      <b>Terminal → New Terminal</b>
+    </p>
+
+    <p>
+      I could also use the keyboard shortcut:
+      <code>Ctrl + `</code>.
+    </p>
+
+    <p>
+      Since I was using Linux Mint, the terminal
+      provided a Linux shell where I could execute
+      commands such as:
+    </p>
+
+    <pre><code>pwd
+ls
+git status
+git --version</code></pre>
+
+    <p>
+      I used <code>git status</code> to check the
+      current state of my repository and identify
+      whether any files had been modified.
+    </p>
+
+    <figure>
+      <img src="../images/assignments/editor-terminal.png"
+           alt="Integrated Linux terminal inside Visual Studio Code">
+      <figcaption>
+        Figure 3: Using the integrated terminal in VS Code.
+      </figcaption>
+    </figure>
+
+    <h3>Step 5: Install the Live Server Extension</h3>
+
+    <p>
+      Live Server is an extension that allows me
+      to run my HTML website on a local development
+      server and view changes in a web browser.
+    </p>
+
+    <p>
+      To install it, I followed these steps:
+    </p>
+
+    <ol>
+      <li>Open Visual Studio Code.</li>
+      <li>Click the Extensions icon.</li>
+      <li>Press <code>Ctrl + Shift + X</code>.</li>
+      <li>Search for <b>Live Server</b>.</li>
+      <li>Select Live Server by Ritwick Dey.</li>
+      <li>Click Install.</li>
+    </ol>
+
+    <p>
+      Live Server helps me preview my HTML and CSS
+      work without manually refreshing the browser
+      after every saved change.
+    </p>
+
+    <figure>
+      <img src="../images/assignments/editor-live-server.png"
+           alt="Live Server extension in VS Code">
+      <figcaption>
+        Figure 4: Installing the Live Server extension.
+      </figcaption>
+    </figure>
+
+    <h3>Step 6: Run My Website Using Live Server</h3>
+
+    <p>
+      After installing the extension, I opened
+      my <code>index.html</code> file.
+    </p>
+
+    <p>
+      I right-clicked the file and selected:
+    </p>
+
+    <p>
+      <b>Open with Live Server</b>
+    </p>
+
+    <p>
+      The website opened in my default browser.
+      The local address usually looks like:
+    </p>
+
+    <pre><code>http://127.0.0.1:5500</code></pre>
+
+    <p>
+      This address allows me to preview the website
+      locally on my computer. It does not mean
+      that the website has already been published
+      online.
+    </p>
+
+    <figure>
+      <img src="../images/assignments/editor-browser.png"
+           alt="Portfolio website displayed in a browser using Live Server">
+      <figcaption>
+        Figure 5: Previewing my portfolio website using Live Server.
+      </figcaption>
+    </figure>
+
+    <h3>Step 7: Use Source Control in Visual Studio Code</h3>
+
+    <p>
+      Visual Studio Code has built-in Git integration.
+      This allows me to manage changes and commits
+      through a graphical interface instead of
+      executing every Git command in the terminal.
+    </p>
+
+    <p>
+      First, I modified a small part of my
+      <code>index.html</code> file and saved it.
+    </p>
+
+    <p>
+      Then I opened the Source Control panel by
+      clicking its icon on the left sidebar.
+    </p>
+
+    <p>
+      The modified file appeared in the Changes
+      section.
+    </p>
+
+    <p>
+      I followed these steps:
+    </p>
+
+    <ol>
+      <li>Open the Source Control panel.</li>
+      <li>Review the modified file.</li>
+      <li>Click the plus (+) icon to stage the file.</li>
+      <li>Enter a commit message.</li>
+      <li>Click Commit.</li>
+      <li>Use Sync Changes or Push to upload the commit.</li>
+    </ol>
+
+    <p>
+      My example commit message was:
+    </p>
+
+    <pre><code>Update portfolio home page</code></pre>
+
+    <p>
+      This allowed me to save a record of my changes
+      directly from the VS Code interface.
+    </p>
+
+    <figure>
+      <img src="../images/assignments/editor-source-control.png"
+           alt="VS Code Source Control panel">
+      <figcaption>
+        Figure 6: Managing Git changes through Source Control.
+      </figcaption>
+    </figure>
+
+    <h3>Step 8: Explore My Development Workspace</h3>
+
+    <p>
+      After configuring the editor and installing
+      the necessary extension, I had a development
+      environment where I could write HTML, edit CSS,
+      execute commands, manage Git, and preview
+      my website.
+    </p>
+
+    <figure>
+      <img src="../images/assignments/editor-workspace.png"
+           alt="Visual Studio Code portfolio development workspace">
+      <figcaption>
+        Figure 7: My development workspace in Visual Studio Code.
+      </figcaption>
+    </figure>
+
+    <h2>3. Problems and Their Solutions</h2>
+
+    <h3>Problem 1: VS Code Could Not Open My Repository</h3>
+
+    <p>
+      Sometimes an editor may open in the wrong
+      directory, making it difficult to locate
+      project files.
+    </p>
+
+    <p>
+      <b>Solution:</b> I used File → Open Folder
+      and selected the correct repository directory.
+      I also used the terminal command:
+    </p>
+
+    <pre><code>pwd
+ls</code></pre>
+
+    <p>
+      These commands helped me identify my current
+      working directory and available files.
+    </p>
+
+    <h3>Problem 2: Live Server Did Not Display My Website</h3>
+
+    <p>
+      If Live Server displays a directory listing
+      or an incorrect page, it may be because
+      I selected the wrong folder or file.
+    </p>
+
+    <p>
+      <b>Solution:</b> I opened the complete project
+      folder in VS Code and started Live Server
+      from the correct <code>index.html</code> file.
+    </p>
+
+    <h3>Problem 3: Source Control Did Not Show Changes</h3>
+
+    <p>
+      Sometimes a modified file does not appear
+      in Source Control because it has not been
+      saved or is excluded by Git.
+    </p>
+
+    <p>
+      <b>Solution:</b> I saved my changes using
+      <code>Ctrl + S</code> and checked the
+      repository using:
+    </p>
+
+    <pre><code>git status</code></pre>
+
+    <h3>Problem 4: Git Was Not Recognized in VS Code</h3>
+
+    <p>
+      Visual Studio Code depends on Git being
+      installed and accessible on the system.
+    </p>
+
+    <p>
+      <b>Solution:</b> I checked whether Git
+      was installed using:
+    </p>
+
+    <pre><code>git --version</code></pre>
+
+    <p>
+      If Git is missing, I can install it on
+      Linux Mint using:
+    </p>
+
+    <pre><code>sudo apt update
+sudo apt install git</code></pre>
+
+    <p>
+      After installation, I can restart VS Code
+      and check the Git integration again.
+    </p>
+
+    <h2>4. What I Learned</h2>
+
+    <p>
+      Through this assignment, I learned how to
+      configure Visual Studio Code as a development
+      environment on Linux Mint. I discovered that
+      a code editor is more than a place to write
+      programming instructions. It provides tools
+      that help developers manage files, execute
+      commands, debug projects, and collaborate
+      through version control.
+    </p>
+
+    <p>
+      I also learned how to install extensions,
+      use Live Server to preview websites, and
+      manage Git commits through the Source
+      Control panel.
+    </p>
+
+    <p>
+      One important lesson was understanding how
+      the integrated terminal and Source Control
+      work together. The terminal allows me to
+      execute Git commands directly, while Source
+      Control provides a graphical way of managing
+      the same repository.
+    </p>
+
+    <p>
+      These skills will help me in future software
+      development projects, especially when working
+      with HTML, CSS, JavaScript, C++, and other
+      programming technologies.
+    </p>
+
+    <h2>5. Tools and Technologies Used</h2>
+
+    <ul>
+      <li>Operating System: Linux Mint 22.3</li>
+      <li>Computer: HP EliteBook 840 G1</li>
+      <li>Code Editor: Visual Studio Code</li>
+      <li>Version Control: Git</li>
+      <li>Online Repository: GitHub</li>
+      <li>Website Preview: Live Server</li>
+      <li>Languages: HTML and CSS</li>
+      <li>Web Browser: Firefox</li>
+    </ul>
+
+    <h2>6. References</h2>
+
+    <ul>
+      <li>
+        <a href="https://code.visualstudio.com/"
+           target="_blank" rel="noopener">
+          Visual Studio Code Official Website
+        </a>
+        – Downloading and installing VS Code.
+      </li>
+
+      <li>
+        <a href="https://code.visualstudio.com/docs"
+           target="_blank" rel="noopener">
+          Visual Studio Code Documentation
+        </a>
+        – Learning editor features and configuration.
+      </li>
+
+      <li>
+        <a href="https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer"
+           target="_blank" rel="noopener">
+          Live Server Extension
+        </a>
+        – Installing the website preview extension.
+      </li>
+
+      <li>
+        <a href="https://git-scm.com/docs"
+           target="_blank" rel="noopener">
+          Git Documentation
+        </a>
+        – Learning version control commands.
+      </li>
+
+      <li>
+        <a href="https://docs.github.com/"
+           target="_blank" rel="noopener">
+          GitHub Documentation
+        </a>
+        – Managing repositories and source code.
+      </li>
+    </ul>
+
+    <nav class="pager">
+
+      <a href="week01-git.html">
+        <small>Previous</small>
+        <b>&laquo; Git &amp; GitHub</b>
+      </a>
+
+      <a class="next" href="week02-website.html">
+        <small>Next</small>
+        <b>Building This Website &raquo;</b>
+      </a>
+
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      &copy; 2026 MUTUYIMANA Pacifique.
+      Built by hand with HTML and CSS.
+    </p>
+  </footer>
+
+</body>
+</html>
